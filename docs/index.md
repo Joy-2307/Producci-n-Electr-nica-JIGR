@@ -17,3 +17,4 @@ Descubre las diferentes secciones del portafolio:
 [<i class="fa-solid fa-microchip"></i> Simulación en Multisim](Doc Multisim.md){ .md-button .md-button }
 [<i class="fa-solid fa-microchip"></i> Documentación en Altium](Doc Altium.md){ .md-button .md-button }
 [<i class="fa-solid fa-gear"></i> Técnicas de Soldaduras](Doc Soldaduras.md){ .md-button .md-button }
+[<i class="fa-solid fa-gear"></i> Proyecto Final](proyecto pulsar.md){ .md-button .md-button }
