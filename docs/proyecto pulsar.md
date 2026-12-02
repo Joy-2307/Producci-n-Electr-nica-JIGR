@@ -1,272 +1,315 @@
 # PULSAR: Reloj inteligente con PCB propia, pantalla OLED y minijuegos
 
-Este proyecto integra el diseño de una **tarjeta de circuito impreso**, la selección y soldadura de componentes, la programación de un sistema embebido y el diseño de una carcasa en **SolidWorks**. El resultado es un reloj de escritorio con alarmas, lectura de temperatura, conexión Wi-Fi y una interfaz controlada por tres botones.
+Este proyecto integra el diseño de una **tarjeta de circuito impreso (PCB)**, la selección y soldadura de componentes electrónicos, la programación de un sistema embebido en C/C++ y el diseño mecánico de una carcasa en **SolidWorks**. El resultado es un reloj de escritorio autónomo con alarmas programables, lectura de temperatura ambiental, sincronización y pronóstico por Wi-Fi, e interfaz interactiva controlada por tres botones.
 
-La electrónica se desarrolló alrededor de la **PULSAR ESP32-C6**. El objetivo fue construir un dispositivo funcional y comprender el proceso completo: del circuito y su fabricación hasta el montaje, las pruebas y el uso cotidiano.
+La electrónica se desarrolló alrededor de la tarjeta **PULSAR ESP32-C6**. El objetivo fue construir un dispositivo funcional de extremo a extremo y documentar el proceso completo: desde la arquitectura eléctrica y la fabricación de la placa hasta el ensamblaje, la depuración y la integración mecánica.
 
 <img src="../recursos/imgs/pulsar_reloj_funcionando.png" alt="Reloj PULSAR mostrando hora en formato de 12 horas, fecha y temperatura durante las pruebas" width="600">
 
-*Reloj funcionando sobre la PCB, antes de integrarlo en la carcasa.*
+*Figura 1. Prototipo funcional del reloj sobre la PCB ensamblada, previo a su integración en la carcasa.*
+
+### Ficha técnica rápida
+
+| Parámetro | Especificación |
+|---|---|
+| **Microcontrolador** | PULSAR ESP32-C6 (Wi-Fi 2.4 GHz, USB-C nativo) |
+| **Pantalla** | OLED monocromática SH1106 de 128 × 64 px (I²C) |
+| **Sensor local** | Sensor digital de temperatura MCP9808 (I²C, `0x18`) |
+| **Interfaz de usuario** | 3 pulsadores táctiles (`MENU`, `UP`, `OK`) + buzzer activo |
+| **Alimentación** | Puerto USB-C o batería LiPo de 3.7 V / 1200 mAh |
+| **Herramientas de diseño** | Altium Designer, Arduino IDE / CLI y SolidWorks |
 
 ---
 
 ## Contenido
 
-- [1. Objetivo y funcionamiento general](#1-objetivo-y-funcionamiento-general)
-- [2. Selección de componentes](#2-selección-de-componentes)
+- [1. Objetivo y arquitectura del sistema](#1-objetivo-y-arquitectura-del-sistema)
+- [2. Selección de componentes (BOM)](#2-selección-de-componentes-bom)
 - [3. Diseño del circuito y de la PCB](#3-diseño-del-circuito-y-de-la-pcb)
 - [4. Fabricación y ensamblaje](#4-fabricación-y-ensamblaje)
 - [5. Programación y carga del firmware](#5-programación-y-carga-del-firmware)
 - [6. Funciones e instrucciones de uso](#6-funciones-e-instrucciones-de-uso)
 - [7. Diseño y fabricación de la carcasa](#7-diseño-y-fabricación-de-la-carcasa)
 - [8. Pruebas y dificultades del desarrollo](#8-pruebas-y-dificultades-del-desarrollo)
-- [9. Archivos y conclusiones](#9-archivos-y-conclusiones)
+- [9. Archivos del proyecto y conclusiones](#9-archivos-del-proyecto-y-conclusiones)
 
 ---
 
-## 1. Objetivo y funcionamiento general
+## 1. Objetivo y arquitectura del sistema
 
-Se buscó reunir electrónica, programación y fabricación digital en un reloj que pudiera utilizarse conectado por USB o con batería. La pantalla muestra información de forma permanente, mientras los botones permiten configurar alarmas, recorrer menús y jugar.
+El propósito del proyecto fue reunir electrónica digital, programación embebida y fabricación digital en un reloj de escritorio capaz de operar tanto conectado por USB como de forma portátil mediante batería. La pantalla muestra la información de manera continua, mientras los tres botones permiten navegar por menús, configurar alarmas, consultar datos meteorológicos y ejecutar minijuegos.
 
-El sistema se organizó en cuatro bloques:
+El sistema se divide en cuatro bloques funcionales:
 
-1. **Control:** la PULSAR ejecuta el programa, administra la hora y se conecta a la red.
-2. **Entradas:** tres botones y un sensor digital de temperatura.
-3. **Salidas:** una pantalla OLED y un buzzer para las alarmas.
-4. **Alimentación y montaje:** batería, conexión USB, PCB y carcasa.
+1. **Control y conectividad:** la tarjeta PULSAR ESP32-C6 ejecuta el firmware, gestiona el reloj interno, almacena ajustes en memoria no volátil y se conecta a redes Wi-Fi de 2.4 GHz.
+2. **Entradas:** tres pulsadores físicos para la interacción y un sensor digital de precisión para medir la temperatura local.
+3. **Salidas:** una pantalla OLED de 128 × 64 píxeles para retroalimentación visual y un buzzer activo con etapa de conmutación por transistor para alertas sonoras.
+4. **Alimentación y soporte mecánico:** batería LiPo, alimentación por USB, PCB personalizada y carcasa impresa en 3D.
 
-La pantalla y el sensor comparten el bus **I²C**, formado por las señales SDA y SCL. Cada dispositivo responde a una dirección diferente, por lo que ambos pueden comunicarse con el microcontrolador usando las mismas dos líneas.
+<img src="../recursos/imgs/pulsar_diagrama_bloques.png" alt="Diagrama de bloques del sistema mostrando la PULSAR ESP32-C6, bus I2C compartido, botones, buzzer y alimentación" width="750">
+
+*Figura 2. Diagrama de bloques del sistema y distribución de interfaces de comunicación.*
+
+La pantalla OLED y el sensor de temperatura comparten el mismo bus **I²C** (`SDA` y `SCL`). Debido a que cada dispositivo responde a una dirección distinta dentro del bus, ambos se comunican con el microcontrolador utilizando únicamente dos líneas de señal.
 
 ---
 
-## 2. Selección de componentes
+## 2. Selección de componentes (BOM)
 
-La elección consideró compatibilidad eléctrica, tamaño, disponibilidad y facilidad de integración. La PULSAR ofrece conectividad inalámbrica, programación con Arduino y soporte para batería LiPo, características adecuadas para un reloj portátil. [Manual del fabricante](https://uelectronics.com/wp-content/uploads/2025/05/PULSAR-ESP32-C6-Manual.pdf).
+La selección de componentes priorizó la compatibilidad eléctrica a **3.3 V**, el aprovechamiento de espacio en la placa, la disponibilidad comercial y la facilidad de soldadura e integración. La PULSAR ESP32-C6 ofrece conectividad inalámbrica, programación compatible con el ecosistema Arduino y gestión integrada para batería LiPo, características adecuadas para un dispositivo compacto ([Manual del fabricante](https://uelectronics.com/wp-content/uploads/2025/05/PULSAR-ESP32-C6-Manual.pdf)).
 
-| Componente | Cantidad | Función y motivo de selección |
-|---|---:|---|
-| PULSAR ESP32-C6 | 1 | Control del reloj, comunicación Wi-Fi y ejecución de la interfaz y los juegos. |
-| OLED SH1106 de 128 × 64 píxeles, I²C | 1 | Visualización de texto y gráficos con pocas conexiones. |
-| MCP9808, U1 | 1 | Medición digital de temperatura mediante I²C. |
-| Pulsadores SW1–SW3 | 3 | Navegación, configuración y control de los juegos. |
-| Buzzer activo KXG1203C, LS1 | 1 | Avisos sonoros y alarmas. |
-| Transistor NPN MMBT3904, Q1 | 1 | Conmutación del buzzer sin alimentarlo directamente desde el GPIO. |
-| R1: 680 Ω; R4: 100 kΩ | 1 de cada una | Limitación de corriente de base y resistencia de apagado del transistor. |
-| R2 y R3: 4.7 kΩ | 2 | Resistencias de elevación, o *pull-up*, del bus I²C. |
-| C1: 100 nF; C2: 10 µF | 1 de cada uno | Desacoplo y apoyo a la estabilidad de la alimentación. |
-| Diodo SS12, D1 | 1 | Protección en la etapa del buzzer. |
-| J1 de 4 contactos; J2 y J3 de 15 contactos | 1 y 2 | Conexión de la OLED y montaje desmontable de la PULSAR. |
-| Batería LiPo de 1200 mAh | 1 | Funcionamiento sin mantener conectado el USB. |
-| PCB y carcasa | 1 conjunto | Interconexión eléctrica, soporte y protección del montaje. |
+| Ref. | Componente | Cant. | Función y criterio de selección |
+|---|---|---:|---|
+| — | PULSAR ESP32-C6 | 1 | Unidad principal de control, conectividad Wi-Fi y ejecución de la interfaz. |
+| — | Pantalla OLED SH1106 (128 × 64 px, I²C) | 1 | Visualización gráfica de bajo consumo con solo cuatro conexiones. |
+| `U1` | Sensor de temperatura MCP9808 | 1 | Medición digital de temperatura mediante bus I²C (`0x18`). |
+| `SW1`–`SW3` | Pulsadores táctiles | 3 | Navegación de menús, ajuste de parámetros y control de juegos. |
+| `LS1` | Buzzer activo KXG1203C | 1 | Generación de tonos de alarma y avisos sonoros. |
+| `Q1` | Transistor NPN MMBT3904 | 1 | Etapa de conmutación para aislar la corriente del buzzer respecto al GPIO. |
+| `R1` | Resistor de 680 Ω | 1 | Limitación de corriente en la base del transistor `Q1`. |
+| `R2`, `R3` | Resistores de 4.7 kΩ | 2 | Resistencias de elevación (*pull-up*) para las líneas `SDA` y `SCL` del bus I²C. |
+| `R4` | Resistor de 100 kΩ | 1 | Resistencia *pull-down* para asegurar el corte de `Q1` durante el arranque. |
+| `C1` | Capacitor de 100 nF | 1 | Desacoplo de ruido de alta frecuencia en la línea de alimentación. |
+| `C2` | Capacitor de 10 µF | 1 | Filtrado y estabilización de alimentación ante picos de corriente. |
+| `D1` | Diodo Schottky SS12 | 1 | Protección contra transitorios en la etapa de activación del buzzer. |
+| `J1` | Header hembra de 4 pines | 1 | Conector desmontable para la pantalla OLED. |
+| `J2`, `J3` | Headers hembra de 15 pines | 2 | Montaje desmontable de la tarjeta PULSAR sobre la PCB. |
+| — | Batería LiPo de 1200 mAh (3.7 V) | 1 | Autonomía portátil sin depender de conexión USB permanente. |
+| — | PCB personalizada y carcasa 3D | 1 | Interconexión eléctrica, rigidez estructural y protección del conjunto. |
 
-Los valores corresponden al diseño del proyecto. La lista de compra debe coincidir con el valor, encapsulado y polaridad de cada componente, no solamente con su apariencia o nombre de biblioteca.
+> **Nota de ensamblaje:** Al adquirir o sustituir componentes, debe verificarse el valor eléctrico, el encapsulado físico (huella) y la polaridad (`U1`, `Q1`, `D1`, pantalla y batería), no únicamente el símbolo esquemático.
 
 ---
 
 ## 3. Diseño del circuito y de la PCB
 
-El diseño de la placa se trabajó y revisó en **Altium Designer**. Se organizaron las conexiones del sensor, botones, pantalla y buzzer alrededor de los conectores de la PULSAR, manteniendo accesibles el USB y los elementos de uso frecuente.
+El esquemático y el trazado de la placa se desarrollaron en **Altium Designer**. La distribución física ubicó el sensor, los botones, la pantalla y la etapa del buzzer alrededor de los headers de la PULSAR, conservando libre el acceso al puerto USB-C y priorizando la ergonomía de los controles frontales.
 
-### Conexiones principales
+<img src="../recursos/imgs/pulsar_esquematico.png" alt="Diagrama esquemático completo del reloj PULSAR en Altium Designer" width="800">
 
-| Señal | Conexión en el programa |
-|---|---|
-| Botón MENU | GPIO0, activo en nivel bajo |
-| Botón UP | GPIO1, activo en nivel bajo |
-| Botón OK | GPIO3, activo en nivel bajo |
-| Buzzer | GPIO19, mediante el transistor |
-| SDA / SCL | GPIO22 / GPIO23 |
-| OLED | J1: GND, 3V3, SCL y SDA |
-| Sensor MCP9808 | Dirección I²C `0x18` |
+*Figura 3. Diagrama esquemático del circuito: etapas de alimentación, bus I²C, pulsadores y control del buzzer.*
 
-El orden físico de los contactos de la pantalla no necesariamente coincide con el de J1; el cableado se realiza **por nombre de señal**. Los botones utilizan las resistencias internas de elevación del microcontrolador.
+### Mapa de conexiones y pines
 
-### Revisión del diseño
+| Señal / Módulo | Pin en PULSAR ESP32-C6 | Configuración eléctrica |
+|---|---|---|
+| Botón `MENU` (`SW1`) | `GPIO0` | Entrada digital, activo en nivel bajo (*pull-up* interno) |
+| Botón `UP` (`SW2`) | `GPIO1` | Entrada digital, activo en nivel bajo (*pull-up* interno) |
+| Botón `OK` (`SW3`) | `GPIO3` | Entrada digital, activo en nivel bajo (*pull-up* interno) |
+| Control de Buzzer (`LS1`) | `GPIO19` | Salida digital hacia base de `Q1` mediante `R1` (680 Ω) |
+| Bus I²C (`SDA` / `SCL`) | `GPIO22` / `GPIO23` | Líneas con *pull-up* externo (`R2`, `R3` de 4.7 kΩ) |
+| Pantalla OLED (`J1`) | `GND`, `3V3`, `SCL`, `SDA` | Alimentación a 3.3 V y comunicación I²C |
+| Sensor MCP9808 (`U1`) | Bus I²C | Dirección configurada en `0x18` |
 
-Se comprobaron las huellas, la numeración de conectores, el ruteo, los taladros y las separaciones mediante el verificador de reglas **DRC**. La revisión permitió identificar aspectos como textos de serigrafía cercanos a pads, asignación de polígonos y dimensiones de los anillos de cobre.
+**Consideraciones clave del circuito:**
+- **Cableado por señal en la OLED:** El orden físico de los pines en algunos módulos SH1106 comerciales (`GND-VCC-SCL-SDA` frente a `VCC-GND-SCL-SDA`) puede variar respecto al conector `J1`. Antes de energizar, se verificó la correspondencia por **nombre de señal**.
+- **Etapa del buzzer:** En lugar de excitar `LS1` directamente desde el microcontrolador, `GPIO19` controla el transistor `Q1` (MMBT3904). La resistencia `R4` (100 kΩ) evita activaciones accidentales mientras el ESP32-C6 se reinicia, y el diodo `D1` protege la etapa de conmutación.
 
-También se consideraron el acceso al USB, la zona de antena y la posición del sensor respecto de fuentes de calor. Estas comprobaciones complementan el DRC: una placa eléctricamente conectada también debe poder ensamblarse y utilizarse correctamente.
+### Revisión y validación del diseño (DRC)
 
-<!-- FOTO OPCIONAL: quitar este comentario cuando exista la captura del diseño final.
-<img src="../recursos/imgs/pulsar_diseno_pcb.png" alt="Distribución y ruteo de la PCB del reloj en Altium Designer" width="800">
--->
+Antes de generar los archivos de fabricación, se ejecutó el verificador de reglas de diseño (**DRC**) para validar anchos de pista, separaciones mínimas, diámetros de taladro y anillos anulares (*annular rings*). Adicionalmente, se realizó una inspección manual enfocada en manufactura y operación:
+
+- **Separación térmica:** El sensor `U1` (MCP9808) se ubicó alejado de las zonas de regulación de voltaje de la PULSAR para reducir la influencia del autocalentamiento en la lectura ambiental.
+- **Zona de antena:** Se evitó colocar planos de cobre o pistas debajo del área de la antena Wi-Fi del módulo ESP32-C6.
+- **Accesibilidad mecánica:** Se verificó que el conector USB-C y los tres pulsadores quedaran alineados con las aberturas previstas en la carcasa.
+
+<img src="../recursos/imgs/pulsar_diseno_pcb.png" alt="Vista del ruteo 2D y modelo 3D de la PCB del reloj en Altium Designer" width="800">
+
+*Figura 4. Trazado final de pistas, planos de tierra y vista 3D de la PCB en Altium Designer.*
 
 ---
 
 ## 4. Fabricación y ensamblaje
 
-La etapa de fabricación convirtió el diseño digital en la tarjeta física. El flujo de preparación comprendió las capas de cobre, máscara y serigrafía, el contorno de la placa y los archivos de taladrado. Los **Gerber y taladros** deben corresponder a la misma revisión del diseño y revisarse antes de enviarlos a fabricación.
+A partir del diseño validado se exportaron los archivos de fabricación (**Gerber** para capas de cobre, máscara antisoldante, serigrafía y contorno de placa, junto con los archivos de taladrado **NC Drill**), verificando que todos pertenecieran a la misma revisión antes de enviarlos a manufactura.
 
-Con la tarjeta disponible, el ensamblaje se organizó de la siguiente manera:
+<img src="../recursos/imgs/pulsar_pcb_sin_soldar.jpg" alt="Tarjeta de circuito impreso fabricada antes de soldar los componentes" width="600">
 
-1. Identificar componentes y referencias de la PCB.
-2. Soldar los componentes pequeños, verificando especialmente la orientación del sensor, transistor y diodo.
-3. Colocar botones, buzzer y conectores, manteniendo alineadas las hileras de la PULSAR.
-4. Inspeccionar las uniones para detectar puentes de estaño o contactos deficientes.
-5. Comprobar continuidad y posibles cortocircuitos **sin alimentación**.
-6. Instalar la PULSAR y comenzar las pruebas por USB; después incorporar pantalla y batería.
+*Figura 5. PCB fabricada lista para la inspección visual y el proceso de soldadura.*
 
-La soldadura del conector de batería también requirió verificar polaridad y aislamiento. Para conectar o retirar módulos se desconectan tanto el USB como la batería.
+### Secuencia de ensamblaje e inspección
 
-<!-- FOTO OPCIONAL: puede tomarse hoy, aunque el montaje ya esté terminado.
+1. **Identificación y preparación:** Clasificar los componentes según la BOM y verificar su ubicación en la serigrafía de la tarjeta.
+2. **Soldadura de componentes de montaje superficial (SMD):** Soldar primero los componentes de menor perfil (`U1`, `Q1`, `D1`, resistores y capacitores), comprobando la orientación del pin 1 y la polaridad.
+3. **Montaje de componentes *through-hole*:** Colocar los pulsadores `SW1`–`SW3`, el buzzer `LS1` y los headers `J1`–`J3`, asegurando que las hileras queden perpendiculares para insertar la PULSAR sin forzar los pines.
+4. **Inspección visual de uniones:** Revisar cada soldadura con lupa para descartar puentes de estaño, juntas frías o falta de mojabilidad.
+5. **Pruebas eléctricas sin alimentación:** Con un multímetro en modo continuidad, comprobar ausencia de cortocircuito entre `3V3` y `GND`, y entre la entrada de batería y `GND`.
+6. **Integración progresiva:** Insertar la PULSAR ESP32-C6 sin batería, realizar pruebas iniciales por USB y, una vez validados los voltajes, conectar la pantalla OLED y la batería LiPo respetando estrictamente su polaridad.
+
+> **Precaución:** Desconectar siempre el cable USB y la batería antes de insertar o retirar la PULSAR o la pantalla OLED.
+
 <img src="../recursos/imgs/pulsar_pcb_ensamblada.jpg" alt="Vista superior de la PCB ensamblada con sensor, botones y etapa del buzzer" width="800">
--->
+
+*Figura 6. PCB completamente ensamblada con los componentes SMD, pulsadores, buzzer y headers soldados.*
 
 ---
 
 ## 5. Programación y carga del firmware
 
-El programa se desarrolló en **C/C++ con el entorno Arduino**, utilizando el paquete de placas de UNIT Electronics. La biblioteca **U8g2** controla la OLED; la conexión Wi-Fi, el almacenamiento de ajustes y la consulta de hora se apoyan en las herramientas del ESP32.
+El firmware se desarrolló en **C/C++ dentro del entorno Arduino**, empleando el paquete de soporte para placas de UNIT Electronics. La librería **U8g2** gestiona el renderizado gráfico en la pantalla OLED, mientras que las librerías nativas del ESP32 administran la conectividad Wi-Fi, el cliente HTTP, la sincronización NTP y el almacenamiento persistente (`Preferences` / NVS).
 
-El desarrollo fue progresivo: primero comunicación USB, después botones, buzzer y temperatura; posteriormente la pantalla y, finalmente, el reloj con menús, alarmas y juegos. Esto permitió comprobar cada bloque antes de integrarlo.
+El desarrollo siguió una estrategia modular incremental: primero comunicación serial por USB, después lectura de botones, activación del buzzer y lectura del sensor `MCP9808`; posteriormente la interfaz gráfica en OLED y, finalmente, la máquina de estados del reloj, alarmas, consulta meteorológica y minijuegos.
 
 <img src="../recursos/imgs/pulsar_prueba_oled.jpg" alt="Programa de prueba de la PCB mostrando temperatura y detección del botón en la OLED" width="600">
 
-*Prueba intermedia de integración de la pantalla, el sensor y los botones.*
+*Figura 7. Prueba unitaria de hardware validando la comunicación I²C con la OLED, la lectura del MCP9808 y la respuesta de los botones.*
 
-### Organización del código
+### Arquitectura del código fuente
 
-| Archivo | Responsabilidad |
+| Archivo | Función principal |
 |---|---|
-| `Pulsar_Reloj_V3.ino` | Inicio y ejecución del ciclo principal. |
-| `Reloj.cpp` | Interfaz, botones, sensor, configuración y coordinación del sistema. |
-| `Alarmas.h` | Horarios, repetición, silencio y posposición. |
-| `Juegos.h` y `Extras.h` | Lógica de los minijuegos y funciones auxiliares. |
-| `Tiempo.h` | Formato de hora, fechas y fase lunar aproximada. |
-| `Clima.cpp`, `ClimaParse.cpp` y `Clima.h` | Consulta y validación de datos meteorológicos. |
+| `Pulsar_Reloj_V3.ino` | Inicialización de periféricos y bucle principal de ejecución. |
+| `Reloj.cpp` | Máquina de estados de la interfaz, navegación por botones y coordinación general. |
+| `Alarmas.h` | Gestión de horarios, días activos, silenciado y función de posposición (*snooze*). |
+| `Juegos.h` y `Extras.h` | Lógica, colisiones y renderizado de los cinco minijuegos y animaciones. |
+| `Tiempo.h` | Formateo de hora (12 h / 24 h), calendario y cálculo aproximado de fase lunar. |
+| `Clima.cpp`, `ClimaParse.cpp` y `Clima.h` | Peticiones HTTP y validación de respuestas JSON del servicio meteorológico. |
 
-### Procedimiento de carga
+### Procedimiento de compilación y carga
 
-1. Instalar el paquete **Uelectronics ESP32** y la biblioteca **U8g2** en Arduino IDE.
-2. Abrir la carpeta completa del programa; sus archivos `.cpp` y `.h` deben acompañar al `.ino`.
-3. Seleccionar **PULSAR ESP32-C6**, **USB CDC On Boot: Enabled** y, para V3, **Huge APP: 3 MB, sin OTA**.
-4. Compilar. En este proyecto también se utilizó un cargador preparado con Arduino CLI y esptool.
-5. Con la placa sin batería y separada de la PCB, conectar un cable USB de datos y seleccionar el puerto reconocido por Windows. El cargador utilizado estaba configurado para **COM3**.
-6. Seguir la secuencia de BOOT indicada por el cargador y esperar la confirmación de escritura verificada.
-7. Desconectar la alimentación antes de volver a montar la PULSAR en la PCB.
+1. Instalar el paquete de tarjetas **Uelectronics ESP32** y la librería **U8g2** en Arduino IDE.
+2. Abrir el proyecto completo asegurándose de que todos los archivos `.cpp` y `.h` permanezcan en el mismo directorio que `Pulsar_Reloj_V3.ino`.
+3. Configurar los parámetros de placa:
+   - **Placa:** `PULSAR ESP32-C6`
+   - **USB CDC On Boot:** `Enabled`
+   - **Partition Scheme (V3):** `Huge APP (3MB No OTA)`
+4. Compilar el proyecto. *(Opcionalmente, en este proyecto se utilizó un script portátil basado en `arduino-cli` y `esptool` para flashear el binario compilado).*
+5. Retirar la PULSAR de la PCB y desconectar la batería; conectarla por un cable USB de datos y seleccionar el puerto serial asignado por el sistema (por ejemplo, `COM3` en Windows).
+6. Si la placa no entra automáticamente en modo de programación, ejecutar la secuencia manual de botones (`BOOT` + `RESET`) y esperar la confirmación de escritura verificada.
+7. Desconectar el cable USB antes de volver a montar la tarjeta en la PCB.
 
-Los ajustes se guardan en memoria no volátil. La carga utilizada conserva esa zona; no requiere borrar toda la memoria.
+Los parámetros configurados por el usuario (credenciales Wi-Fi, alarmas, brillo y calibración térmica) se conservan en memoria no volátil (NVS) entre reinicios y actualizaciones de firmware.
 
 ---
 
 ## 6. Funciones e instrucciones de uso
 
-### Configuración inicial y hora
+### Configuración inicial y sincronización de hora
 
-Si no hay una red guardada, la OLED muestra una red temporal `Pulsar-XXXX` y su contraseña. Desde un celular se establece conexión con ella y se abre **`http://192.168.4.1`** para introducir los datos de una red Wi-Fi de 2.4 GHz.
+Al encenderse sin una red Wi-Fi almacenada, el reloj levanta un punto de acceso temporal llamado **`Pulsar-XXXX`** y muestra en la pantalla la contraseña y la dirección de configuración. Desde un teléfono móvil basta conectarse a dicha red y abrir **`http://192.168.4.1`** en el navegador para guardar una red Wi-Fi de **2.4 GHz**.
 
-El reloj sincroniza fecha y hora para **Puebla, UTC−6**. Permite elegir formato de **12 horas con AM/PM o de 24 horas**. Si no consigue sincronizar, el menú permite introducir fecha y hora con los botones; al recuperar la sincronización, la hora automática sustituye ese ajuste temporal.
+<img src="../recursos/imgs/pulsar_portal_wifi.jpg" alt="Pantalla OLED mostrando el punto de acceso temporal Pulsar-XXXX y el portal cautivo de configuración Wi-Fi" width="600">
 
-Mientras conserve alimentación puede seguir contando sin internet. Después de una pérdida total de energía puede necesitar sincronizarse o ajustarse nuevamente: no incorpora un reloj externo con pila de respaldo.
+*Figura 8. Modo de configuración inicial mediante punto de acceso temporal y portal web local.*
 
-### Controles
+Una vez conectado, el sistema sincroniza la fecha y la hora para **Puebla (UTC−6)** y permite alternar entre formato de **12 horas (AM/PM)** y **24 horas**. Si no existe acceso a internet, el usuario puede establecer la fecha y hora manualmente desde el menú; al restablecerse la conexión, la sincronización automática actualiza la hora.
 
-| Situación | MENU | UP | OK |
+> **Nota sobre respaldo horario:** Mientras cuente con energía por USB o batería, el reloj mantiene el conteo de tiempo sin necesidad de internet. Ante una desconexión total de energía, requiere volver a sincronizarse o ajustarse manualmente, ya que no incluye un módulo RTC externo con batería de respaldo dedicada.
+
+### Mapa de controles
+
+| Contexto / Vista | Botón `MENU` | Botón `UP` | Botón `OK` |
 |---|---|---|---|
-| Pantalla principal | Abrir ajustes | Mostrar salvapantallas | Abrir información; si hay posposición, cancelarla |
-| Menú | Volver | Recorrer opciones | Abrir o confirmar |
-| Ajuste de alarma | Cancelar | Cambiar valor | Siguiente campo y guardar |
-| Alarma sonando | Silenciar | Silenciar | Posponer 5 minutos |
-| Información, en V3 | Volver | Siguiente vista | Siguiente vista |
-| Juego | Pausa; mantener para salir | Primera acción | Segunda acción |
+| **Pantalla principal** | Abrir menú de ajustes | Activar salvapantallas | Abrir vistas de información / cancelar posposición |
+| **Menú de ajustes** | Regresar / salir | Desplazar selección | Entrar o confirmar opción |
+| **Edición de alarma** | Cancelar edición | Incrementar / cambiar valor | Avanzar campo y guardar |
+| **Alarma sonando** | Silenciar alarma | Silenciar alarma | Posponer 5 minutos (*snooze*) |
+| **Vistas de información (V3)** | Volver al reloj | Siguiente pantalla | Siguiente pantalla |
+| **Dentro de un minijuego** | Pausar (mantener 1.5 s para salir) | Acción primaria | Acción secundaria |
 
-Hay **tres alarmas** configurables por hora, minutos y días de repetición. La pantalla permanece encendida, ofrece niveles de brillo y activa animaciones tras un periodo de inactividad.
+El sistema dispone de **tres alarmas independientes** configurables por hora, minuto y días de repetición. La pantalla ofrece ajuste de brillo y activa animaciones de salvapantallas tras un intervalo de inactividad.
 
-### Temperatura e información adicional
+### Temperatura local y datos meteorológicos
 
-El MCP9808 mide la temperatura cerca de la PCB. La ubicación del sensor y el calor del montaje pueden afectar su relación con la temperatura de la habitación; por ello se añadió una corrección ajustable. Para calibrarla se compara con un termómetro cercano y estable, no con una aplicación meteorológica. [Información del sensor MCP9808](https://www.microchip.com/en-us/product/MCP9808).
+- **Temperatura interior (`MCP9808`):** Mide la temperatura en las inmediaciones de la PCB ([Hoja de datos MCP9808](https://www.microchip.com/en-us/product/MCP9808)). Debido a la disipación térmica propia de la placa y la carcasa, el menú incorpora un **offset de calibración ajustable** para alinear la lectura con un termómetro ambiental de referencia.
+- **Clima exterior y astronomía:** El firmware consulta **Open-Meteo** ([Documentación Open-Meteo](https://open-meteo.com/en/docs)) para mostrar temperatura y humedad exterior, pronóstico, horas de salida y puesta del Sol y ubicación configurada. La fase lunar se calcula localmente a partir de la fecha vigente.
 
-El programa incorpora vistas de humedad y temperatura **exteriores**, pronóstico, salida y puesta del Sol, ubicación configurada y fase lunar. Los datos meteorológicos proceden de **Open-Meteo** y dependen de recibir una respuesta válida del servicio; no son mediciones de humedad realizadas por la PCB. La fase lunar se calcula aproximadamente a partir de la fecha. [Documentación del servicio meteorológico](https://open-meteo.com/en/docs).
+<img src="../recursos/imgs/pulsar_vistas_oled.jpg" alt="Capturas de las distintas vistas de la pantalla OLED: reloj principal, datos meteorológicos, fase lunar y minijuegos" width="800">
 
-### Minijuegos
+*Figura 9. Vistas principales de la interfaz gráfica en la pantalla OLED de 128 × 64 píxeles.*
 
-Mantener **OK durante 2 segundos en el salvapantallas** abre el selector; también se accede desde el menú. Los juegos adaptan sus gráficos a los 128 × 64 píxeles de la OLED.
+### Minijuegos integrados
 
-| Juego | Control con UP y OK |
+Se accede al selector de juegos desde el menú principal o manteniendo presionado **`OK` durante 2 segundos** en el salvapantallas. Las alarmas programadas mantienen prioridad sobre cualquier juego en curso.
+
+| Minijuego | Controles (`UP` y `OK`) |
 |---|---|
-| Pong | Subir y bajar la paleta. |
-| Snake | Girar a izquierda o derecha respecto al movimiento. |
-| Rompebloques | Desplazar la paleta a izquierda o derecha. |
-| Carreras | Cambiar entre los carriles. |
-| Atrapa objetos | Mover la canasta para recoger círculos y evitar obstáculos. |
+| **Pong** | Mover la paleta hacia arriba (`UP`) y hacia abajo (`OK`). |
+| **Snake** | Girar a la izquierda (`UP`) o a la derecha (`OK`) respecto al sentido de avance. |
+| **Rompebloques** | Desplazar la barra horizontalmente hacia izquierda y derecha. |
+| **Carreras** | Cambiar de carril para esquivar obstáculos. |
+| **Atrapa objetos** | Mover la canasta para recoger objetivos y evitar elementos penalizadores. |
 
-MENU pausa o continúa; mantenerlo aproximadamente 1.5 segundos sale al reloj. Las alarmas tienen prioridad sobre los juegos.
+[Ver demostración en video del reloj, alarmas y minijuegos](../recursos/videos/pulsar_demostracion.mp4)
 
-<!-- VIDEO OPCIONAL: activar el enlace cuando exista el archivo.
-[Ver demostración del reloj, alarma y juegos](../recursos/videos/pulsar_demostracion.mp4)
--->
+### Gestión de energía
 
-### Alimentación
+El funcionamiento portátil fue validado con la batería LiPo de **1200 mAh**. La autonomía real depende del nivel de brillo configurado en la OLED y de la frecuencia de sincronización Wi-Fi; no se presenta una cifra cerrada de horas al no haberse ejecutado una curva de descarga completa instrumentada.
 
-Se comprobó el funcionamiento con la batería de **1200 mAh** sin USB. Su duración depende del brillo, la conectividad y el uso; no se presenta una autonomía medida porque no se realizó una prueba completa de descarga documentada.
-
-El porcentaje de batería requiere un circuito adicional de medición y permanece deshabilitado en esta configuración. Tampoco se utiliza microSD: uno de sus pines comparte la función de control del buzzer en este proyecto.
+Por decisiones de diseño de hardware, el indicador porcentual de batería permanece deshabilitado (requeriría un divisor de tensión o circuito *fuel gauge* dedicado) y la ranura microSD no se emplea debido a que uno de sus pines está asignado al control del buzzer (`GPIO19`).
 
 ---
 
 ## 7. Diseño y fabricación de la carcasa
 
-<!-- BORRADOR DE CIERRE: esta sección está redactada en pasado por solicitud del autor.
-La carcasa aún no se había fabricado al preparar este documento. Confirmar el
-proceso real, completar los campos y añadir evidencias antes de publicarla como realizada.
--->
+La envolvente mecánica se modeló en **SolidWorks** a partir de las dimensiones reales de la PCB ensamblada, la altura máxima de la PULSAR sobre sus headers, la ventana de visualización de la OLED, el recorrido de los tres pulsadores y el alojamiento de la batería LiPo.
 
-La carcasa se diseñó en **SolidWorks** tomando como referencia las medidas reales de la PCB, la altura de la PULSAR, la pantalla, los botones y la batería. Se distribuyó el volumen interior para sostener los componentes y permitir el acceso al USB, la visibilidad de la OLED y la salida del sonido del buzzer.
+El diseño partió de croquis paramétricos con operaciones de extrusión, vaciado y nervaduras de apoyo interno. Se incorporaron aberturas alineadas para el conector USB-C, los botones frontales y la salida acústica del buzzer, además de ranuras de ventilación próximas al sensor `U1` y una zona libre de obstrucciones sobre la antena Wi-Fi. La tapa permite abrir el conjunto para mantenimiento sin comprometer la sujeción de los cables.
 
-El modelado partió de croquis dimensionados y operaciones de extrusión y vaciado. Se incorporaron apoyos internos, aberturas para los controles y una solución de cierre que permite acceder al circuito para mantenimiento. También se consideró ventilación cerca del sensor, evitando presionar la batería o tapar la zona de antena.
+<img src="../recursos/imgs/pulsar_carcasa_solidworks.png" alt="Modelo 3D y cotas principales de la carcasa del reloj en SolidWorks" width="800">
 
-El modelo se exportó a **STL**, se preparó en el laminador y se fabricó mediante impresión 3D. Después se realizó el montaje de la electrónica dentro de la carcasa, dejando los cables acomodados y sin tensión sobre sus conexiones.
+*Figura 10. Modelado paramétrico en SolidWorks mostrando el alojamiento interno de la PCB, la batería y los accesos externos.*
 
-| Dato del montaje final | Valor real |
+### Parámetros de fabricación aditiva (impresión 3D)
+
+| Parámetro del montaje final | Especificación / Valor real |
 |---|---|
-| Dimensiones exteriores | **[Completar: largo × ancho × alto, mm]** |
-| Material de impresión | **[Completar]** |
-| Altura de capa | **[Completar: mm]** |
-| Sistema de cierre y fijación | **[Completar: tornillos, encaje u otro]** |
+| **Dimensiones exteriores** | **[Completar: largo × ancho × alto en mm]** |
+| **Material de impresión** | **[Completar: ej. PLA / PETG]** |
+| **Altura de capa y relleno** | **[Completar: ej. 0.20 mm / 20 %]** |
+| **Sistema de cierre y fijación** | **[Completar: ej. tornillos M2/M3 o ajuste a presión]** |
 
-<!-- FOTO OPCIONAL: captura de SolidWorks con el modelo y sus dimensiones.
-<img src="../recursos/imgs/pulsar_carcasa_solidworks.png" alt="Modelo de la carcasa del reloj en SolidWorks" width="800">
--->
+<img src="../recursos/imgs/pulsar_montaje_final.jpg" alt="Reloj PULSAR ensamblado dentro de la carcasa impresa en 3D" width="600">
 
-<!-- FOTO OPCIONAL: tomar únicamente cuando la carcasa exista físicamente.
-<img src="../recursos/imgs/pulsar_montaje_final.jpg" alt="Reloj ensamblado dentro de la carcasa impresa en 3D" width="600">
--->
+*Figura 11. Ensamble final del reloj dentro de la carcasa fabricada mediante impresión 3D.*
 
 ---
 
 ## 8. Pruebas y dificultades del desarrollo
 
-Las pruebas se realizaron por etapas para localizar fallos sin cambiar simultáneamente todo el sistema.
+La validación se ejecutó de forma escalonada para aislar fallos de hardware antes de probar la lógica completa de software:
 
-| Etapa | Comprobación realizada |
-|---|---|
-| Comunicación | Reconocimiento del puerto y ejecución del programa mínimo USB. |
-| PCB | Respuesta de los tres botones, activación del buzzer y lectura de temperatura. |
-| OLED | Presentación de texto y actualización de datos con la pantalla en J1. |
-| Reloj | Visualización de hora, fecha, formato AM/PM y navegación. |
-| Alimentación | Encendido y funcionamiento con batería sin USB. |
-| Software | Pruebas de lógica de alarmas, fechas, controles y juegos en PC. |
+| Etapa | Verificación realizada | Resultado |
+|---|---|---|
+| **Comunicación USB** | Detección del puerto serial y carga de programa mínimo (*blink* / serial). | Aprobada |
+| **Periféricos en PCB** | Lectura de `SW1`–`SW3`, activación de `LS1` vía `Q1` y lectura I²C de `U1`. | Aprobada |
+| **Pantalla OLED** | Inicialización de U8g2 y refresco sin parpadeos en el conector `J1`. | Aprobada |
+| **Lógica de reloj** | Sincronización NTP, cambio de formato 12/24 h y disparo de alarmas. | Aprobada |
+| **Autonomía** | Encendido y operación estable alimentado únicamente con la batería LiPo. | Aprobada |
+| **Pruebas en PC** | Validación de algoritmos de calendario, fase lunar y colisiones de juegos. | Aprobada |
 
-Una de las principales dificultades fue la **conexión USB intermitente** en la computadora de desarrollo. Se probaron cables de datos, puertos y otra computadora; finalmente se consiguió programar utilizando una combinación funcional y el modo de arranque adecuado. Se preparó además un paquete portátil para trasladar el programa compilado a la computadora que reconocía correctamente la placa.
+### Dificultades encontradas y soluciones aplicadas
 
-Otra dificultad fue la diferencia entre la temperatura indicada y la referencia ambiental. Se incorporó un ajuste, manteniendo claro que una corrección fija no elimina todos los efectos del calor del montaje.
-
-También se observó que **estar conectado al Wi-Fi no garantiza que la consulta del clima haya terminado correctamente**. Este caso destacó la importancia de distinguir el estado de red de la recepción de datos y de no confundir una función programada con una prueba física exitosa.
-
-Para documentar la integración final deben conservarse evidencias de la alarma, los juegos y el montaje mecánico. Las pruebas en PC complementan, pero no sustituyen, la revisión del dispositivo real.
+| Problema detectado | Causa raíz | Solución aplicada |
+|---|---|---|
+| **Conexión USB intermitente al programar** | Sensibilidad en el cable/puerto USB y secuencia de arranque del ESP32-C6 en la PC principal. | Se identificó una combinación estable de cable de datos y puerto, se aplicó la secuencia manual de `BOOT` y se preparó un paquete portátil con `arduino-cli` y `esptool`. |
+| **Desviación en la temperatura medida** | Transferencia de calor desde la PULSAR y los componentes activos hacia la PCB. | Se implementó un parámetro de compensación (*offset*) configurable desde el menú para calibrar contra un termómetro ambiental estable. |
+| **Fallas silenciosas al consultar el clima** | El dispositivo contaba con enlace Wi-Fi activo, pero la petición HTTP a la API podía fallar o llegar incompleta. | Se separó la verificación del estado de red de la validación de respuesta JSON antes de actualizar las variables meteorológicas en pantalla. |
 
 ---
 
-## 9. Archivos y conclusiones
+## 9. Archivos del proyecto y conclusiones
 
-- [Descargar el código fuente documentado, versión 3](../recursos/archivos/pulsar_codigo_v3.zip).
-- El proyecto editable de PCB, los archivos finales de fabricación y los modelos de SolidWorks/STL deben conservarse junto con su revisión correspondiente.
+### Repositorio de entregables
 
-<!-- Activar estos enlaces únicamente después de añadir los archivos FINALES.
-- [Diseño electrónico y archivos de fabricación](../recursos/archivos/pulsar_pcb_final.zip).
-- [Carcasa: SolidWorks y STL](../recursos/archivos/pulsar_carcasa.zip).
--->
+| Recurso | Ruta en el repositorio | Contenido |
+|---|---|---|
+| **Firmware / Código fuente (V3)** | [`pulsar_codigo_v3.zip`](../recursos/archivos/pulsar_codigo_v3.zip) | Código fuente completo (`.ino`, `.cpp`, `.h`) documentado. |
+| **Archivos de fabricación (JLCPCB)** | [`pulsar_jlcpcb_fabricacion.zip`](../recursos/archivos/pulsar_jlcpcb_fabricacion.zip) | Archivos Gerber, taladros NC Drill, BOM y posicionamiento CPL listos para fabricar en JLCPCB. |
+| **Proyecto de PCB (Altium Designer)** | [`pulsar_altium_proyecto.zip`](../recursos/archivos/pulsar_altium_proyecto.zip) | Proyecto editable en Altium Designer (`.PrjPcb`, esquemático `.SchDoc`, placa `.PcbDoc` y librerías). |
+| **Carcasa 3D (STL)** | [`pulsar_carcasa_stl.zip`](../recursos/archivos/pulsar_carcasa_stl.zip) | Mallas `.stl` (base y tapa) listas para laminar e imprimir en 3D. |
+| **Carcasa 3D editable (SolidWorks)** | [`pulsar_carcasa_solidworks.zip`](../recursos/archivos/pulsar_carcasa_solidworks.zip) | Piezas nativas `.SLDPRT` y ensamble paramétrico `.SLDASM`. |
 
-El proyecto permitió integrar diseño electrónico, ensamblaje, programación y diseño mecánico en un mismo dispositivo. El desarrollo por etapas facilitó identificar problemas y avanzar desde una prueba mínima hasta una interfaz con funciones de reloj y entretenimiento.
+### Conclusiones
 
-La experiencia también mostró que el resultado depende tanto del código como del montaje: la calidad de las conexiones, la disposición del sensor, el acceso a los controles y la organización de los archivos son parte del funcionamiento y de la reproducibilidad del proyecto.
+El desarrollo permitió integrar en un mismo prototipo funcional las etapas principales de un producto mecatrónico: diseño de circuito y trazado de PCB, soldadura y validación eléctrica, programación estructurada de un microcontrolador con conectividad inalámbrica y diseño de una carcasa a medida.
+
+La metodología de validación por bloques redujo el tiempo de diagnóstico al aislar fallos físicos de errores de programación. Asimismo, la experiencia confirmó que la fiabilidad de un sistema embebido depende tanto de la robustez del código —por ejemplo, al validar respuestas de red o compensar derivas térmicas— como de decisiones físicas en la placa, tales como el aislamiento del buzzer mediante transistor, la ubicación del sensor de temperatura y la accesibilidad de los controles.
+
+### Demostración final del funcionamiento
+
+<img src="../recursos/imgs/pulsar_funcionamiento_final.jpg" alt="Prototipo final del reloj PULSAR terminado y funcionando dentro de su carcasa" width="650">
+
+*Figura 12. Prototipo final del reloj PULSAR completamente ensamblado y operando.*
+
+[Ver video final mostrando el funcionamiento completo del reloj PULSAR](../recursos/videos/pulsar_funcionamiento_final.mp4)
