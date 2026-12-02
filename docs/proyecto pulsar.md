@@ -46,7 +46,7 @@ El sistema se divide en cuatro bloques funcionales:
 3. **Salidas:** una pantalla OLED de 128 × 64 píxeles para retroalimentación visual y un buzzer activo con etapa de conmutación por transistor para alertas sonoras.
 4. **Alimentación y soporte mecánico:** batería LiPo, alimentación por USB, PCB personalizada y carcasa impresa en 3D.
 
-<img src="../recursos/imgs/pulsar_diagrama_bloques.png" alt="Diagrama de bloques del sistema mostrando la PULSAR ESP32-C6, bus I2C compartido, botones, buzzer y alimentación" width="750">
+<img src="../recursos/imgs/pulsar_diagrama_bloques.jpeg" alt="Diagrama de bloques del sistema mostrando la PULSAR ESP32-C6, bus I2C compartido, botones, buzzer y alimentación" width="750">
 
 *Figura 2. Diagrama de bloques del sistema y distribución de interfaces de comunicación.*
 
