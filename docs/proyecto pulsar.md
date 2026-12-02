@@ -117,6 +117,7 @@ Antes de generar los archivos de fabricación, se ejecutó el verificador de reg
 
 *Figura 4. Trazado final de pistas, planos de tierra y vista 3D de la PCB en Altium Designer.*
 
+<img src="../recursos/imgs/pulsar_diseno_pcb1.png" alt="Vista del ruteo 2D y modelo 3D de la PCB del reloj en Altium Designer" width="800">
 ---
 
 ## 4. Fabricación y ensamblaje
