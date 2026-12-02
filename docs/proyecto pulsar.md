@@ -231,7 +231,7 @@ Se accede al selector de juegos desde el menú principal o manteniendo presionad
 | **Carreras** | Cambiar de carril para esquivar obstáculos. |
 | **Atrapa objetos** | Mover la canasta para recoger objetivos y evitar elementos penalizadores. |
 
-[Ver demostración en video del reloj, alarmas y minijuegos](../recursos/videos/pulsar_demostracion.mp4)
+[Ver demostración en video del reloj, alarmas y minijuegos](../recursos/imgs/pulsar_demostracion.mp4)
 
 ### Gestión de energía
 
@@ -315,4 +315,4 @@ La metodología de validación por bloques redujo el tiempo de diagnóstico al a
 
 *Figura 12. Prototipo final del reloj PULSAR completamente ensamblado y operando.*
 
-[Ver video final mostrando el funcionamiento completo del reloj PULSAR](../recursos/videos/pulsar_funcionamiento_final.mp4)
+[Ver video final mostrando el funcionamiento completo del reloj PULSAR](../recursos/imgs/pulsar_funcionamiento_final.mp4)
