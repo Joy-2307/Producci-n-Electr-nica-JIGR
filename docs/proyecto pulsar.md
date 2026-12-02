@@ -249,6 +249,8 @@ El diseño partió de croquis paramétricos con operaciones de extrusión, vacia
 
 <img src="../recursos/imgs/pulsar_carcasa_solidworks.png" alt="Modelo 3D y cotas principales de la carcasa del reloj en SolidWorks" width="800">
 
+<img src="../recursos/imgs/pulsar_carcasa_solidworks1.png" alt="Modelo 3D y cotas principales de la carcasa del reloj en SolidWorks" width="800">
+
 *Figura 10. Modelado paramétrico en SolidWorks mostrando el alojamiento interno de la PCB, la batería y los accesos externos.*
 
 ### Parámetros de fabricación aditiva (impresión 3D)
