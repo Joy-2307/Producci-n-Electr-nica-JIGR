@@ -1,0 +1,1680 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../Doc%20Soldaduras/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Proyecto Final - Producción Electrónica.</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.5.2/css/all.css">
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+      <link rel="stylesheet" href="../recursos/archivos/custom.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#pulsar-reloj-inteligente-con-pcb-propia-pantalla-oled-y-minijuegos" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Producción Electrónica." class="md-header__button md-logo" aria-label="Producción Electrónica." data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 4h12v1h3v2h-3v2h3v2h-3v2h3v2h-3v2h3v2h-3v1H6v-1H3v-2h3v-2H3v-2h3v-2H3V9h3V7H3V5h3zm5 11v3h1v-3zm2 0v3h1v-3zm2 0v3h1v-3z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Producción Electrónica.
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Proyecto Final
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../Equipo%20de%20trabajo/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Equipo de Trabajo
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../Primeros%20pasos%20Kicad/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Guía de Inicio Rápido con KiCad
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../Mods%20CE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Procesamiento de SVG a RML
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../Roland%20MonoFab/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Aplicación con MonoFab
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../Doc%20Multisim/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Simulaciones en Multisim
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../Doc%20Altium/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Guía en Altium
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../Doc%20Soldaduras/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Técnicas de Soldadura
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Proyecto Final
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Producción Electrónica." class="md-nav__button md-logo" aria-label="Producción Electrónica." data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 4h12v1h3v2h-3v2h3v2h-3v2h3v2h-3v2h3v2h-3v1H6v-1H3v-2h3v-2H3v-2h3v-2H3V9h3V7H3V5h3zm5 11v3h1v-3zm2 0v3h1v-3zm2 0v3h1v-3z"/></svg>
+
+    </a>
+    Producción Electrónica.
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Equipo%20de%20trabajo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Equipo de Trabajo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Primeros%20pasos%20Kicad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de Inicio Rápido con KiCad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Mods%20CE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Procesamiento de SVG a RML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Roland%20MonoFab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aplicación con MonoFab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Doc%20Multisim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulaciones en Multisim
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Doc%20Altium/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía en Altium
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Doc%20Soldaduras/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Técnicas de Soldadura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto Final
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto Final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ficha-tecnica-rapida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ficha técnica rápida
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contenido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contenido
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-objetivo-y-arquitectura-del-sistema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Objetivo y arquitectura del sistema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-seleccion-de-componentes-bom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Selección de componentes (BOM)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-diseno-del-circuito-y-de-la-pcb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Diseño del circuito y de la PCB
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Diseño del circuito y de la PCB">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mapa-de-conexiones-y-pines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mapa de conexiones y pines
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#revision-y-validacion-del-diseno-drc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Revisión y validación del diseño (DRC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-fabricacion-y-ensamblaje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Fabricación y ensamblaje
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Fabricación y ensamblaje">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#secuencia-de-ensamblaje-e-inspeccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Secuencia de ensamblaje e inspección
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-programacion-y-carga-del-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Programación y carga del firmware
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Programación y carga del firmware">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#arquitectura-del-codigo-fuente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arquitectura del código fuente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#procedimiento-de-compilacion-y-carga" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Procedimiento de compilación y carga
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-funciones-e-instrucciones-de-uso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Funciones e instrucciones de uso
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Funciones e instrucciones de uso">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configuracion-inicial-y-sincronizacion-de-hora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuración inicial y sincronización de hora
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mapa-de-controles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mapa de controles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#temperatura-local-y-datos-meteorologicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Temperatura local y datos meteorológicos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#minijuegos-integrados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Minijuegos integrados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gestion-de-energia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gestión de energía
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-diseno-y-fabricacion-de-la-carcasa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Diseño y fabricación de la carcasa
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Diseño y fabricación de la carcasa">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parametros-de-fabricacion-aditiva-impresion-3d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parámetros de fabricación aditiva (impresión 3D)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-pruebas-y-dificultades-del-desarrollo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Pruebas y dificultades del desarrollo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Pruebas y dificultades del desarrollo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dificultades-encontradas-y-soluciones-aplicadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dificultades encontradas y soluciones aplicadas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-archivos-del-proyecto-y-conclusiones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Archivos del proyecto y conclusiones
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Archivos del proyecto y conclusiones">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#repositorio-de-entregables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repositorio de entregables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conclusiones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conclusiones
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#demostracion-final-del-funcionamiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Demostración final del funcionamiento
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="pulsar-reloj-inteligente-con-pcb-propia-pantalla-oled-y-minijuegos">PULSAR: Reloj inteligente con PCB propia, pantalla OLED y minijuegos</h1>
+<p>Este proyecto integra el diseño de una <strong>tarjeta de circuito impreso (PCB)</strong>, la selección y soldadura de componentes electrónicos, la programación de un sistema embebido en C/C++ y el diseño mecánico de una carcasa en <strong>SolidWorks</strong>. El resultado es un reloj de escritorio autónomo con alarmas programables, lectura de temperatura ambiental, sincronización y pronóstico por Wi-Fi, e interfaz interactiva controlada por tres botones.</p>
+<p>La electrónica se desarrolló alrededor de la tarjeta <strong>PULSAR ESP32-C6</strong>. El objetivo fue construir un dispositivo funcional de extremo a extremo y documentar el proceso completo: desde la arquitectura eléctrica y la fabricación de la placa hasta el ensamblaje, la depuración y la integración mecánica.</p>
+<p><img src="../recursos/imgs/pulsar_reloj_funcionando.png" alt="Reloj PULSAR mostrando hora en formato de 12 horas, fecha y temperatura durante las pruebas" width="600"></p>
+<p><em>Figura 1. Prototipo funcional del reloj sobre la PCB ensamblada, previo a su integración en la carcasa.</em></p>
+<h3 id="ficha-tecnica-rapida">Ficha técnica rápida</h3>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Especificación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Microcontrolador</strong></td>
+<td>PULSAR ESP32-C6 (Wi-Fi 2.4 GHz, USB-C nativo)</td>
+</tr>
+<tr>
+<td><strong>Pantalla</strong></td>
+<td>OLED monocromática SH1106 de 128 × 64 px (I²C)</td>
+</tr>
+<tr>
+<td><strong>Sensor local</strong></td>
+<td>Sensor digital de temperatura MCP9808 (I²C, <code>0x18</code>)</td>
+</tr>
+<tr>
+<td><strong>Interfaz de usuario</strong></td>
+<td>3 pulsadores táctiles (<code>MENU</code>, <code>UP</code>, <code>OK</code>) + buzzer activo</td>
+</tr>
+<tr>
+<td><strong>Alimentación</strong></td>
+<td>Puerto USB-C o batería LiPo de 3.7 V / 1200 mAh</td>
+</tr>
+<tr>
+<td><strong>Herramientas de diseño</strong></td>
+<td>Altium Designer, Arduino IDE / CLI y SolidWorks</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="contenido">Contenido</h2>
+<ul>
+<li><a href="#1-objetivo-y-arquitectura-del-sistema">1. Objetivo y arquitectura del sistema</a></li>
+<li><a href="#2-selección-de-componentes-bom">2. Selección de componentes (BOM)</a></li>
+<li><a href="#3-diseño-del-circuito-y-de-la-pcb">3. Diseño del circuito y de la PCB</a></li>
+<li><a href="#4-fabricación-y-ensamblaje">4. Fabricación y ensamblaje</a></li>
+<li><a href="#5-programación-y-carga-del-firmware">5. Programación y carga del firmware</a></li>
+<li><a href="#6-funciones-e-instrucciones-de-uso">6. Funciones e instrucciones de uso</a></li>
+<li><a href="#7-diseño-y-fabricación-de-la-carcasa">7. Diseño y fabricación de la carcasa</a></li>
+<li><a href="#8-pruebas-y-dificultades-del-desarrollo">8. Pruebas y dificultades del desarrollo</a></li>
+<li><a href="#9-archivos-del-proyecto-y-conclusiones">9. Archivos del proyecto y conclusiones</a></li>
+</ul>
+<hr />
+<h2 id="1-objetivo-y-arquitectura-del-sistema">1. Objetivo y arquitectura del sistema</h2>
+<p>El propósito del proyecto fue reunir electrónica digital, programación embebida y fabricación digital en un reloj de escritorio capaz de operar tanto conectado por USB como de forma portátil mediante batería. La pantalla muestra la información de manera continua, mientras los tres botones permiten navegar por menús, configurar alarmas, consultar datos meteorológicos y ejecutar minijuegos.</p>
+<p>El sistema se divide en cuatro bloques funcionales:</p>
+<ol>
+<li><strong>Control y conectividad:</strong> la tarjeta PULSAR ESP32-C6 ejecuta el firmware, gestiona el reloj interno, almacena ajustes en memoria no volátil y se conecta a redes Wi-Fi de 2.4 GHz.</li>
+<li><strong>Entradas:</strong> tres pulsadores físicos para la interacción y un sensor digital de precisión para medir la temperatura local.</li>
+<li><strong>Salidas:</strong> una pantalla OLED de 128 × 64 píxeles para retroalimentación visual y un buzzer activo con etapa de conmutación por transistor para alertas sonoras.</li>
+<li><strong>Alimentación y soporte mecánico:</strong> batería LiPo, alimentación por USB, PCB personalizada y carcasa impresa en 3D.</li>
+</ol>
+<p><img src="../recursos/imgs/pulsar_diagrama_bloques.jpeg" alt="Diagrama de bloques del sistema mostrando la PULSAR ESP32-C6, bus I2C compartido, botones, buzzer y alimentación" width="750"></p>
+<p><em>Figura 2. Diagrama de bloques del sistema y distribución de interfaces de comunicación.</em></p>
+<p>La pantalla OLED y el sensor de temperatura comparten el mismo bus <strong>I²C</strong> (<code>SDA</code> y <code>SCL</code>). Debido a que cada dispositivo responde a una dirección distinta dentro del bus, ambos se comunican con el microcontrolador utilizando únicamente dos líneas de señal.</p>
+<hr />
+<h2 id="2-seleccion-de-componentes-bom">2. Selección de componentes (BOM)</h2>
+<p>La selección de componentes priorizó la compatibilidad eléctrica a <strong>3.3 V</strong>, el aprovechamiento de espacio en la placa, la disponibilidad comercial y la facilidad de soldadura e integración. La PULSAR ESP32-C6 ofrece conectividad inalámbrica, programación compatible con el ecosistema Arduino y gestión integrada para batería LiPo, características adecuadas para un dispositivo compacto (<a href="https://uelectronics.com/wp-content/uploads/2025/05/PULSAR-ESP32-C6-Manual.pdf">Manual del fabricante</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Ref.</th>
+<th>Componente</th>
+<th style="text-align: right;">Cant.</th>
+<th>Función y criterio de selección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>—</td>
+<td>PULSAR ESP32-C6</td>
+<td style="text-align: right;">1</td>
+<td>Unidad principal de control, conectividad Wi-Fi y ejecución de la interfaz.</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Pantalla OLED SH1106 (128 × 64 px, I²C)</td>
+<td style="text-align: right;">1</td>
+<td>Visualización gráfica de bajo consumo con solo cuatro conexiones.</td>
+</tr>
+<tr>
+<td><code>U1</code></td>
+<td>Sensor de temperatura MCP9808</td>
+<td style="text-align: right;">1</td>
+<td>Medición digital de temperatura mediante bus I²C (<code>0x18</code>).</td>
+</tr>
+<tr>
+<td><code>SW1</code>–<code>SW3</code></td>
+<td>Pulsadores táctiles</td>
+<td style="text-align: right;">3</td>
+<td>Navegación de menús, ajuste de parámetros y control de juegos.</td>
+</tr>
+<tr>
+<td><code>LS1</code></td>
+<td>Buzzer activo KXG1203C</td>
+<td style="text-align: right;">1</td>
+<td>Generación de tonos de alarma y avisos sonoros.</td>
+</tr>
+<tr>
+<td><code>Q1</code></td>
+<td>Transistor NPN MMBT3904</td>
+<td style="text-align: right;">1</td>
+<td>Etapa de conmutación para aislar la corriente del buzzer respecto al GPIO.</td>
+</tr>
+<tr>
+<td><code>R1</code></td>
+<td>Resistor de 680 Ω</td>
+<td style="text-align: right;">1</td>
+<td>Limitación de corriente en la base del transistor <code>Q1</code>.</td>
+</tr>
+<tr>
+<td><code>R2</code>, <code>R3</code></td>
+<td>Resistores de 4.7 kΩ</td>
+<td style="text-align: right;">2</td>
+<td>Resistencias de elevación (<em>pull-up</em>) para las líneas <code>SDA</code> y <code>SCL</code> del bus I²C.</td>
+</tr>
+<tr>
+<td><code>R4</code></td>
+<td>Resistor de 100 kΩ</td>
+<td style="text-align: right;">1</td>
+<td>Resistencia <em>pull-down</em> para asegurar el corte de <code>Q1</code> durante el arranque.</td>
+</tr>
+<tr>
+<td><code>C1</code></td>
+<td>Capacitor de 100 nF</td>
+<td style="text-align: right;">1</td>
+<td>Desacoplo de ruido de alta frecuencia en la línea de alimentación.</td>
+</tr>
+<tr>
+<td><code>C2</code></td>
+<td>Capacitor de 10 µF</td>
+<td style="text-align: right;">1</td>
+<td>Filtrado y estabilización de alimentación ante picos de corriente.</td>
+</tr>
+<tr>
+<td><code>D1</code></td>
+<td>Diodo Schottky SS12</td>
+<td style="text-align: right;">1</td>
+<td>Protección contra transitorios en la etapa de activación del buzzer.</td>
+</tr>
+<tr>
+<td><code>J1</code></td>
+<td>Header hembra de 4 pines</td>
+<td style="text-align: right;">1</td>
+<td>Conector desmontable para la pantalla OLED.</td>
+</tr>
+<tr>
+<td><code>J2</code>, <code>J3</code></td>
+<td>Headers hembra de 15 pines</td>
+<td style="text-align: right;">2</td>
+<td>Montaje desmontable de la tarjeta PULSAR sobre la PCB.</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Batería LiPo de 1200 mAh (3.7 V)</td>
+<td style="text-align: right;">1</td>
+<td>Autonomía portátil sin depender de conexión USB permanente.</td>
+</tr>
+<tr>
+<td>—</td>
+<td>PCB personalizada y carcasa 3D</td>
+<td style="text-align: right;">1</td>
+<td>Interconexión eléctrica, rigidez estructural y protección del conjunto.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Nota de ensamblaje:</strong> Al adquirir o sustituir componentes, debe verificarse el valor eléctrico, el encapsulado físico (huella) y la polaridad (<code>U1</code>, <code>Q1</code>, <code>D1</code>, pantalla y batería), no únicamente el símbolo esquemático.</p>
+</blockquote>
+<hr />
+<h2 id="3-diseno-del-circuito-y-de-la-pcb">3. Diseño del circuito y de la PCB</h2>
+<p>El esquemático y el trazado de la placa se desarrollaron en <strong>Altium Designer</strong>. La distribución física ubicó el sensor, los botones, la pantalla y la etapa del buzzer alrededor de los headers de la PULSAR, conservando libre el acceso al puerto USB-C y priorizando la ergonomía de los controles frontales.</p>
+<p><img src="../recursos/imgs/pulsar_esquematico.png" alt="Diagrama esquemático completo del reloj PULSAR en Altium Designer" width="800"></p>
+<p><em>Figura 3. Diagrama esquemático del circuito: etapas de alimentación, bus I²C, pulsadores y control del buzzer.</em></p>
+<h3 id="mapa-de-conexiones-y-pines">Mapa de conexiones y pines</h3>
+<table>
+<thead>
+<tr>
+<th>Señal / Módulo</th>
+<th>Pin en PULSAR ESP32-C6</th>
+<th>Configuración eléctrica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Botón <code>MENU</code> (<code>SW1</code>)</td>
+<td><code>GPIO0</code></td>
+<td>Entrada digital, activo en nivel bajo (<em>pull-up</em> interno)</td>
+</tr>
+<tr>
+<td>Botón <code>UP</code> (<code>SW2</code>)</td>
+<td><code>GPIO1</code></td>
+<td>Entrada digital, activo en nivel bajo (<em>pull-up</em> interno)</td>
+</tr>
+<tr>
+<td>Botón <code>OK</code> (<code>SW3</code>)</td>
+<td><code>GPIO3</code></td>
+<td>Entrada digital, activo en nivel bajo (<em>pull-up</em> interno)</td>
+</tr>
+<tr>
+<td>Control de Buzzer (<code>LS1</code>)</td>
+<td><code>GPIO19</code></td>
+<td>Salida digital hacia base de <code>Q1</code> mediante <code>R1</code> (680 Ω)</td>
+</tr>
+<tr>
+<td>Bus I²C (<code>SDA</code> / <code>SCL</code>)</td>
+<td><code>GPIO22</code> / <code>GPIO23</code></td>
+<td>Líneas con <em>pull-up</em> externo (<code>R2</code>, <code>R3</code> de 4.7 kΩ)</td>
+</tr>
+<tr>
+<td>Pantalla OLED (<code>J1</code>)</td>
+<td><code>GND</code>, <code>3V3</code>, <code>SCL</code>, <code>SDA</code></td>
+<td>Alimentación a 3.3 V y comunicación I²C</td>
+</tr>
+<tr>
+<td>Sensor MCP9808 (<code>U1</code>)</td>
+<td>Bus I²C</td>
+<td>Dirección configurada en <code>0x18</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Consideraciones clave del circuito:</strong>
+- <strong>Cableado por señal en la OLED:</strong> El orden físico de los pines en algunos módulos SH1106 comerciales (<code>GND-VCC-SCL-SDA</code> frente a <code>VCC-GND-SCL-SDA</code>) puede variar respecto al conector <code>J1</code>. Antes de energizar, se verificó la correspondencia por <strong>nombre de señal</strong>.
+- <strong>Etapa del buzzer:</strong> En lugar de excitar <code>LS1</code> directamente desde el microcontrolador, <code>GPIO19</code> controla el transistor <code>Q1</code> (MMBT3904). La resistencia <code>R4</code> (100 kΩ) evita activaciones accidentales mientras el ESP32-C6 se reinicia, y el diodo <code>D1</code> protege la etapa de conmutación.</p>
+<h3 id="revision-y-validacion-del-diseno-drc">Revisión y validación del diseño (DRC)</h3>
+<p>Antes de generar los archivos de fabricación, se ejecutó el verificador de reglas de diseño (<strong>DRC</strong>) para validar anchos de pista, separaciones mínimas, diámetros de taladro y anillos anulares (<em>annular rings</em>). Adicionalmente, se realizó una inspección manual enfocada en manufactura y operación:</p>
+<ul>
+<li><strong>Separación térmica:</strong> El sensor <code>U1</code> (MCP9808) se ubicó alejado de las zonas de regulación de voltaje de la PULSAR para reducir la influencia del autocalentamiento en la lectura ambiental.</li>
+<li><strong>Zona de antena:</strong> Se evitó colocar planos de cobre o pistas debajo del área de la antena Wi-Fi del módulo ESP32-C6.</li>
+<li><strong>Accesibilidad mecánica:</strong> Se verificó que el conector USB-C y los tres pulsadores quedaran alineados con las aberturas previstas en la carcasa.</li>
+</ul>
+<p><img src="../recursos/imgs/pulsar_diseno_pcb.png" alt="Vista del ruteo 2D y modelo 3D de la PCB del reloj en Altium Designer" width="800"></p>
+<p><img src="../recursos/imgs/pulsar_diseno_pcb1.png" alt="Vista del ruteo 2D y modelo 3D de la PCB del reloj en Altium Designer" width="800"></p>
+<p><em>Figura 4. Trazado final de pistas, planos de tierra y vista 3D de la PCB en Altium Designer.</em></p>
+<hr />
+<h2 id="4-fabricacion-y-ensamblaje">4. Fabricación y ensamblaje</h2>
+<p>A partir del diseño validado se exportaron los archivos de fabricación (<strong>Gerber</strong> para capas de cobre, máscara antisoldante, serigrafía y contorno de placa, junto con los archivos de taladrado <strong>NC Drill</strong>), verificando que todos pertenecieran a la misma revisión antes de enviarlos a manufactura.</p>
+<p><img src="../recursos/imgs/pulsar_pcb_sin_soldar.jpeg" alt="Tarjeta de circuito impreso fabricada antes de soldar los componentes" width="600"></p>
+<p><em>Figura 5. PCB fabricada lista para la inspección visual y el proceso de soldadura.</em></p>
+<h3 id="secuencia-de-ensamblaje-e-inspeccion">Secuencia de ensamblaje e inspección</h3>
+<ol>
+<li><strong>Identificación y preparación:</strong> Clasificar los componentes según la BOM y verificar su ubicación en la serigrafía de la tarjeta.</li>
+<li><strong>Soldadura de componentes de montaje superficial (SMD):</strong> Soldar primero los componentes de menor perfil (<code>U1</code>, <code>Q1</code>, <code>D1</code>, resistores y capacitores), comprobando la orientación del pin 1 y la polaridad.</li>
+<li><strong>Montaje de componentes <em>through-hole</em>:</strong> Colocar los pulsadores <code>SW1</code>–<code>SW3</code>, el buzzer <code>LS1</code> y los headers <code>J1</code>–<code>J3</code>, asegurando que las hileras queden perpendiculares para insertar la PULSAR sin forzar los pines.</li>
+<li><strong>Inspección visual de uniones:</strong> Revisar cada soldadura con lupa para descartar puentes de estaño, juntas frías o falta de mojabilidad.</li>
+<li><strong>Pruebas eléctricas sin alimentación:</strong> Con un multímetro en modo continuidad, comprobar ausencia de cortocircuito entre <code>3V3</code> y <code>GND</code>, y entre la entrada de batería y <code>GND</code>.</li>
+<li><strong>Integración progresiva:</strong> Insertar la PULSAR ESP32-C6 sin batería, realizar pruebas iniciales por USB y, una vez validados los voltajes, conectar la pantalla OLED y la batería LiPo respetando estrictamente su polaridad.</li>
+</ol>
+<blockquote>
+<p><strong>Precaución:</strong> Desconectar siempre el cable USB y la batería antes de insertar o retirar la PULSAR o la pantalla OLED.</p>
+</blockquote>
+<p><img src="../recursos/imgs/pulsar_pcb_ensamblada.jpeg" alt="Vista superior de la PCB ensamblada con sensor, botones y etapa del buzzer" width="800"></p>
+<p><em>Figura 6. PCB completamente ensamblada con los componentes SMD, pulsadores, buzzer y headers soldados.</em></p>
+<hr />
+<h2 id="5-programacion-y-carga-del-firmware">5. Programación y carga del firmware</h2>
+<p>El firmware se desarrolló en <strong>C/C++ dentro del entorno Arduino</strong>, empleando el paquete de soporte para placas de UNIT Electronics. La librería <strong>U8g2</strong> gestiona el renderizado gráfico en la pantalla OLED, mientras que las librerías nativas del ESP32 administran la conectividad Wi-Fi, el cliente HTTP, la sincronización NTP y el almacenamiento persistente (<code>Preferences</code> / NVS).</p>
+<p>El desarrollo siguió una estrategia modular incremental: primero comunicación serial por USB, después lectura de botones, activación del buzzer y lectura del sensor <code>MCP9808</code>; posteriormente la interfaz gráfica en OLED y, finalmente, la máquina de estados del reloj, alarmas, consulta meteorológica y minijuegos.</p>
+<p><img src="../recursos/imgs/pulsar_prueba_oled.jpg" alt="Programa de prueba de la PCB mostrando temperatura y detección del botón en la OLED" width="600"></p>
+<p><em>Figura 7. Prueba unitaria de hardware validando la comunicación I²C con la OLED, la lectura del MCP9808 y la respuesta de los botones.</em></p>
+<h3 id="arquitectura-del-codigo-fuente">Arquitectura del código fuente</h3>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Función principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Pulsar_Reloj_V3.ino</code></td>
+<td>Inicialización de periféricos y bucle principal de ejecución.</td>
+</tr>
+<tr>
+<td><code>Reloj.cpp</code></td>
+<td>Máquina de estados de la interfaz, navegación por botones y coordinación general.</td>
+</tr>
+<tr>
+<td><code>Alarmas.h</code></td>
+<td>Gestión de horarios, días activos, silenciado y función de posposición (<em>snooze</em>).</td>
+</tr>
+<tr>
+<td><code>Juegos.h</code> y <code>Extras.h</code></td>
+<td>Lógica, colisiones y renderizado de los cinco minijuegos y animaciones.</td>
+</tr>
+<tr>
+<td><code>Tiempo.h</code></td>
+<td>Formateo de hora (12 h / 24 h), calendario y cálculo aproximado de fase lunar.</td>
+</tr>
+<tr>
+<td><code>Clima.cpp</code>, <code>ClimaParse.cpp</code> y <code>Clima.h</code></td>
+<td>Peticiones HTTP y validación de respuestas JSON del servicio meteorológico.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="procedimiento-de-compilacion-y-carga">Procedimiento de compilación y carga</h3>
+<ol>
+<li>Instalar el paquete de tarjetas <strong>Uelectronics ESP32</strong> y la librería <strong>U8g2</strong> en Arduino IDE.</li>
+<li>Abrir el proyecto completo asegurándose de que todos los archivos <code>.cpp</code> y <code>.h</code> permanezcan en el mismo directorio que <code>Pulsar_Reloj_V3.ino</code>.</li>
+<li>Configurar los parámetros de placa:</li>
+<li><strong>Placa:</strong> <code>PULSAR ESP32-C6</code></li>
+<li><strong>USB CDC On Boot:</strong> <code>Enabled</code></li>
+<li><strong>Partition Scheme (V3):</strong> <code>Huge APP (3MB No OTA)</code></li>
+<li>Compilar el proyecto. <em>(Opcionalmente, en este proyecto se utilizó un script portátil basado en <code>arduino-cli</code> y <code>esptool</code> para flashear el binario compilado).</em></li>
+<li>Retirar la PULSAR de la PCB y desconectar la batería; conectarla por un cable USB de datos y seleccionar el puerto serial asignado por el sistema (por ejemplo, <code>COM3</code> en Windows).</li>
+<li>Si la placa no entra automáticamente en modo de programación, ejecutar la secuencia manual de botones (<code>BOOT</code> + <code>RESET</code>) y esperar la confirmación de escritura verificada.</li>
+<li>Desconectar el cable USB antes de volver a montar la tarjeta en la PCB.</li>
+</ol>
+<p>Los parámetros configurados por el usuario (credenciales Wi-Fi, alarmas, brillo y calibración térmica) se conservan en memoria no volátil (NVS) entre reinicios y actualizaciones de firmware.</p>
+<hr />
+<h2 id="6-funciones-e-instrucciones-de-uso">6. Funciones e instrucciones de uso</h2>
+<h3 id="configuracion-inicial-y-sincronizacion-de-hora">Configuración inicial y sincronización de hora</h3>
+<p>Al encenderse sin una red Wi-Fi almacenada, el reloj levanta un punto de acceso temporal llamado <strong><code>Pulsar-XXXX</code></strong> y muestra en la pantalla la contraseña y la dirección de configuración. Desde un teléfono móvil basta conectarse a dicha red y abrir <strong><code>http://192.168.4.1</code></strong> en el navegador para guardar una red Wi-Fi de <strong>2.4 GHz</strong>.</p>
+<p><img src="../recursos/imgs/pulsar_portal_wifi.jpeg" alt="Pantalla OLED mostrando el punto de acceso temporal Pulsar-XXXX y el portal cautivo de configuración Wi-Fi" width="600"></p>
+<p><em>Figura 8. Modo de configuración inicial mediante punto de acceso temporal y portal web local.</em></p>
+<p>Una vez conectado, el sistema sincroniza la fecha y la hora para <strong>Puebla (UTC−6)</strong> y permite alternar entre formato de <strong>12 horas (AM/PM)</strong> y <strong>24 horas</strong>. Si no existe acceso a internet, el usuario puede establecer la fecha y hora manualmente desde el menú; al restablecerse la conexión, la sincronización automática actualiza la hora.</p>
+<blockquote>
+<p><strong>Nota sobre respaldo horario:</strong> Mientras cuente con energía por USB o batería, el reloj mantiene el conteo de tiempo sin necesidad de internet. Ante una desconexión total de energía, requiere volver a sincronizarse o ajustarse manualmente, ya que no incluye un módulo RTC externo con batería de respaldo dedicada.</p>
+</blockquote>
+<h3 id="mapa-de-controles">Mapa de controles</h3>
+<table>
+<thead>
+<tr>
+<th>Contexto / Vista</th>
+<th>Botón <code>MENU</code></th>
+<th>Botón <code>UP</code></th>
+<th>Botón <code>OK</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pantalla principal</strong></td>
+<td>Abrir menú de ajustes</td>
+<td>Activar salvapantallas</td>
+<td>Abrir vistas de información / cancelar posposición</td>
+</tr>
+<tr>
+<td><strong>Menú de ajustes</strong></td>
+<td>Regresar / salir</td>
+<td>Desplazar selección</td>
+<td>Entrar o confirmar opción</td>
+</tr>
+<tr>
+<td><strong>Edición de alarma</strong></td>
+<td>Cancelar edición</td>
+<td>Incrementar / cambiar valor</td>
+<td>Avanzar campo y guardar</td>
+</tr>
+<tr>
+<td><strong>Alarma sonando</strong></td>
+<td>Silenciar alarma</td>
+<td>Silenciar alarma</td>
+<td>Posponer 5 minutos (<em>snooze</em>)</td>
+</tr>
+<tr>
+<td><strong>Vistas de información (V3)</strong></td>
+<td>Volver al reloj</td>
+<td>Siguiente pantalla</td>
+<td>Siguiente pantalla</td>
+</tr>
+<tr>
+<td><strong>Dentro de un minijuego</strong></td>
+<td>Pausar (mantener 1.5 s para salir)</td>
+<td>Acción primaria</td>
+<td>Acción secundaria</td>
+</tr>
+</tbody>
+</table>
+<p>El sistema dispone de <strong>tres alarmas independientes</strong> configurables por hora, minuto y días de repetición. La pantalla ofrece ajuste de brillo y activa animaciones de salvapantallas tras un intervalo de inactividad.</p>
+<h3 id="temperatura-local-y-datos-meteorologicos">Temperatura local y datos meteorológicos</h3>
+<ul>
+<li><strong>Temperatura interior (<code>MCP9808</code>):</strong> Mide la temperatura en las inmediaciones de la PCB (<a href="https://www.microchip.com/en-us/product/MCP9808">Hoja de datos MCP9808</a>). Debido a la disipación térmica propia de la placa y la carcasa, el menú incorpora un <strong>offset de calibración ajustable</strong> para alinear la lectura con un termómetro ambiental de referencia.</li>
+<li><strong>Clima exterior y astronomía:</strong> El firmware consulta <strong>Open-Meteo</strong> (<a href="https://open-meteo.com/en/docs">Documentación Open-Meteo</a>) para mostrar temperatura y humedad exterior, pronóstico, horas de salida y puesta del Sol y ubicación configurada. La fase lunar se calcula localmente a partir de la fecha vigente.</li>
+</ul>
+<p><img src="../recursos/imgs/pulsar_vistas_oled.jpeg" alt="Capturas de las distintas vistas de la pantalla OLED: reloj principal, datos meteorológicos, fase lunar y minijuegos" width="800"></p>
+<p><img src="../recursos/imgs/pulsar_vistas_oled1.jpeg" alt="Capturas de las distintas vistas de la pantalla OLED: reloj principal, datos meteorológicos, fase lunar y minijuegos" width="800"></p>
+<p><img src="../recursos/imgs/pulsar_vistas_oled2.jpeg" alt="Capturas de las distintas vistas de la pantalla OLED: reloj principal, datos meteorológicos, fase lunar y minijuegos" width="800"></p>
+<p><img src="../recursos/imgs/pulsar_vistas_oled3.jpeg" alt="Capturas de las distintas vistas de la pantalla OLED: reloj principal, datos meteorológicos, fase lunar y minijuegos" width="800"></p>
+<p><img src="../recursos/imgs/pulsar_vistas_oled4.jpeg" alt="Capturas de las distintas vistas de la pantalla OLED: reloj principal, datos meteorológicos, fase lunar y minijuegos" width="800"></p>
+<p><img src="../recursos/imgs/pulsar_vistas_oled5.jpeg" alt="Capturas de las distintas vistas de la pantalla OLED: reloj principal, datos meteorológicos, fase lunar y minijuegos" width="800"></p>
+<p><img src="../recursos/imgs/pulsar_vistas_oled6.jpeg" alt="Capturas de las distintas vistas de la pantalla OLED: reloj principal, datos meteorológicos, fase lunar y minijuegos" width="800"></p>
+<p><em>Figura 9. Vistas principales de la interfaz gráfica en la pantalla OLED de 128 × 64 píxeles.</em></p>
+<h3 id="minijuegos-integrados">Minijuegos integrados</h3>
+<p>Se accede al selector de juegos desde el menú principal o manteniendo presionado <strong><code>OK</code> durante 2 segundos</strong> en el salvapantallas. Las alarmas programadas mantienen prioridad sobre cualquier juego en curso.</p>
+<table>
+<thead>
+<tr>
+<th>Minijuego</th>
+<th>Controles (<code>UP</code> y <code>OK</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pong</strong></td>
+<td>Mover la paleta hacia arriba (<code>UP</code>) y hacia abajo (<code>OK</code>).</td>
+</tr>
+<tr>
+<td><strong>Snake</strong></td>
+<td>Girar a la izquierda (<code>UP</code>) o a la derecha (<code>OK</code>) respecto al sentido de avance.</td>
+</tr>
+<tr>
+<td><strong>Rompebloques</strong></td>
+<td>Desplazar la barra horizontalmente hacia izquierda y derecha.</td>
+</tr>
+<tr>
+<td><strong>Carreras</strong></td>
+<td>Cambiar de carril para esquivar obstáculos.</td>
+</tr>
+<tr>
+<td><strong>Atrapa objetos</strong></td>
+<td>Mover la canasta para recoger objetivos y evitar elementos penalizadores.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../recursos/imgs/pulsar_demostracion.mp4">Ver demostración en video del reloj, alarmas y minijuegos</a></p>
+<h3 id="gestion-de-energia">Gestión de energía</h3>
+<p>El funcionamiento portátil fue validado con la batería LiPo de <strong>1200 mAh</strong>. La autonomía real depende del nivel de brillo configurado en la OLED y de la frecuencia de sincronización Wi-Fi; no se presenta una cifra cerrada de horas al no haberse ejecutado una curva de descarga completa instrumentada.</p>
+<p>Por decisiones de diseño de hardware, el indicador porcentual de batería permanece deshabilitado (requeriría un divisor de tensión o circuito <em>fuel gauge</em> dedicado) y la ranura microSD no se emplea debido a que uno de sus pines está asignado al control del buzzer (<code>GPIO19</code>).</p>
+<hr />
+<h2 id="7-diseno-y-fabricacion-de-la-carcasa">7. Diseño y fabricación de la carcasa</h2>
+<p>La envolvente mecánica se modeló en <strong>SolidWorks</strong> a partir de las dimensiones reales de la PCB ensamblada, la altura máxima de la PULSAR sobre sus headers, la ventana de visualización de la OLED, el recorrido de los tres pulsadores y el alojamiento de la batería LiPo.</p>
+<p>El diseño partió de croquis paramétricos con operaciones de extrusión, vaciado y nervaduras de apoyo interno. Se incorporaron aberturas alineadas para el conector USB-C, los botones frontales y la salida acústica del buzzer, además de ranuras de ventilación próximas al sensor <code>U1</code> y una zona libre de obstrucciones sobre la antena Wi-Fi. La tapa permite abrir el conjunto para mantenimiento sin comprometer la sujeción de los cables.</p>
+<p><img src="../recursos/imgs/pulsar_carcasa_solidworks.png" alt="Modelo 3D y cotas principales de la carcasa del reloj en SolidWorks" width="800"></p>
+<p><img src="../recursos/imgs/pulsar_carcasa_solidworks1.png" alt="Modelo 3D y cotas principales de la carcasa del reloj en SolidWorks" width="800"></p>
+<p><em>Figura 10. Modelado paramétrico en SolidWorks mostrando el alojamiento interno de la PCB, la batería y los accesos externos.</em></p>
+<h3 id="parametros-de-fabricacion-aditiva-impresion-3d">Parámetros de fabricación aditiva (impresión 3D)</h3>
+<table>
+<thead>
+<tr>
+<th>Parámetro del montaje final</th>
+<th>Especificación / Valor real</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dimensiones exteriores</strong></td>
+<td><strong>[Completar: largo × ancho × alto en mm]</strong></td>
+</tr>
+<tr>
+<td><strong>Material de impresión</strong></td>
+<td><strong>[Completar: ej. PLA / PETG]</strong></td>
+</tr>
+<tr>
+<td><strong>Altura de capa y relleno</strong></td>
+<td><strong>[Completar: ej. 0.20 mm / 20 %]</strong></td>
+</tr>
+<tr>
+<td><strong>Sistema de cierre y fijación</strong></td>
+<td><strong>[Completar: ej. tornillos M2/M3 o ajuste a presión]</strong></td>
+</tr>
+</tbody>
+</table>
+<p><img src="../recursos/imgs/pulsar_montaje_final.jpeg" alt="Reloj PULSAR ensamblado dentro de la carcasa impresa en 3D" width="600"></p>
+<p><em>Figura 11. Ensamble final del reloj dentro de la carcasa fabricada mediante impresión 3D.</em></p>
+<hr />
+<h2 id="8-pruebas-y-dificultades-del-desarrollo">8. Pruebas y dificultades del desarrollo</h2>
+<p>La validación se ejecutó de forma escalonada para aislar fallos de hardware antes de probar la lógica completa de software:</p>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Verificación realizada</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Comunicación USB</strong></td>
+<td>Detección del puerto serial y carga de programa mínimo (<em>blink</em> / serial).</td>
+<td>Aprobada</td>
+</tr>
+<tr>
+<td><strong>Periféricos en PCB</strong></td>
+<td>Lectura de <code>SW1</code>–<code>SW3</code>, activación de <code>LS1</code> vía <code>Q1</code> y lectura I²C de <code>U1</code>.</td>
+<td>Aprobada</td>
+</tr>
+<tr>
+<td><strong>Pantalla OLED</strong></td>
+<td>Inicialización de U8g2 y refresco sin parpadeos en el conector <code>J1</code>.</td>
+<td>Aprobada</td>
+</tr>
+<tr>
+<td><strong>Lógica de reloj</strong></td>
+<td>Sincronización NTP, cambio de formato 12/24 h y disparo de alarmas.</td>
+<td>Aprobada</td>
+</tr>
+<tr>
+<td><strong>Autonomía</strong></td>
+<td>Encendido y operación estable alimentado únicamente con la batería LiPo.</td>
+<td>Aprobada</td>
+</tr>
+<tr>
+<td><strong>Pruebas en PC</strong></td>
+<td>Validación de algoritmos de calendario, fase lunar y colisiones de juegos.</td>
+<td>Aprobada</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dificultades-encontradas-y-soluciones-aplicadas">Dificultades encontradas y soluciones aplicadas</h3>
+<table>
+<thead>
+<tr>
+<th>Problema detectado</th>
+<th>Causa raíz</th>
+<th>Solución aplicada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Conexión USB intermitente al programar</strong></td>
+<td>Sensibilidad en el cable/puerto USB y secuencia de arranque del ESP32-C6 en la PC principal.</td>
+<td>Se identificó una combinación estable de cable de datos y puerto, se aplicó la secuencia manual de <code>BOOT</code> y se preparó un paquete portátil con <code>arduino-cli</code> y <code>esptool</code>.</td>
+</tr>
+<tr>
+<td><strong>Desviación en la temperatura medida</strong></td>
+<td>Transferencia de calor desde la PULSAR y los componentes activos hacia la PCB.</td>
+<td>Se implementó un parámetro de compensación (<em>offset</em>) configurable desde el menú para calibrar contra un termómetro ambiental estable.</td>
+</tr>
+<tr>
+<td><strong>Fallas silenciosas al consultar el clima</strong></td>
+<td>El dispositivo contaba con enlace Wi-Fi activo, pero la petición HTTP a la API podía fallar o llegar incompleta.</td>
+<td>Se separó la verificación del estado de red de la validación de respuesta JSON antes de actualizar las variables meteorológicas en pantalla.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-archivos-del-proyecto-y-conclusiones">9. Archivos del proyecto y conclusiones</h2>
+<h3 id="repositorio-de-entregables">Repositorio de entregables</h3>
+<table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Ruta en el repositorio</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Firmware / Código fuente (V3)</strong></td>
+<td><a href="../recursos/archivos/pulsar_codigo_v3.zip"><code>pulsar_codigo_v3.zip</code></a></td>
+<td>Código fuente completo (<code>.ino</code>, <code>.cpp</code>, <code>.h</code>) documentado.</td>
+</tr>
+<tr>
+<td><strong>Archivos de fabricación (JLCPCB)</strong></td>
+<td><a href="../recursos/archivos/pulsar_jlcpcb_fabricacion.zip"><code>pulsar_jlcpcb_fabricacion.zip</code></a></td>
+<td>Archivos Gerber, taladros NC Drill, BOM y posicionamiento CPL listos para fabricar en JLCPCB.</td>
+</tr>
+<tr>
+<td><strong>Proyecto de PCB (Altium Designer)</strong></td>
+<td><a href="../recursos/archivos/pulsar_altium_proyecto.zip"><code>pulsar_altium_proyecto.zip</code></a></td>
+<td>Proyecto editable en Altium Designer (<code>.PrjPcb</code>, esquemático <code>.SchDoc</code>, placa <code>.PcbDoc</code> y librerías).</td>
+</tr>
+<tr>
+<td><strong>Carcasa 3D (STL)</strong></td>
+<td><a href="../recursos/archivos/pulsar_carcasa_stl.zip"><code>pulsar_carcasa_stl.zip</code></a></td>
+<td>Mallas <code>.stl</code> (base y tapa) listas para laminar e imprimir en 3D.</td>
+</tr>
+<tr>
+<td><strong>Carcasa 3D editable (SolidWorks)</strong></td>
+<td><a href="../recursos/archivos/pulsar_carcasa_solidworks.zip"><code>pulsar_carcasa_solidworks.zip</code></a></td>
+<td>Piezas nativas <code>.SLDPRT</code> y ensamble paramétrico <code>.SLDASM</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="conclusiones">Conclusiones</h3>
+<p>El desarrollo permitió integrar en un mismo prototipo funcional las etapas principales de un producto mecatrónico: diseño de circuito y trazado de PCB, soldadura y validación eléctrica, programación estructurada de un microcontrolador con conectividad inalámbrica y diseño de una carcasa a medida.</p>
+<p>La metodología de validación por bloques redujo el tiempo de diagnóstico al aislar fallos físicos de errores de programación. Asimismo, la experiencia confirmó que la fiabilidad de un sistema embebido depende tanto de la robustez del código —por ejemplo, al validar respuestas de red o compensar derivas térmicas— como de decisiones físicas en la placa, tales como el aislamiento del buzzer mediante transistor, la ubicación del sensor de temperatura y la accesibilidad de los controles.</p>
+<h3 id="demostracion-final-del-funcionamiento">Demostración final del funcionamiento</h3>
+<p><img src="../recursos/imgs/pulsar_funcionamiento_final.jpeg" alt="Prototipo final del reloj PULSAR terminado y funcionando dentro de su carcasa" width="650"></p>
+<p><em>Figura 12. Prototipo final del reloj PULSAR completamente ensamblado y operando.</em></p>
+<p><a href="../recursos/imgs/pulsar_funcionamiento_final.mp4">Ver video final mostrando el funcionamiento completo del reloj PULSAR</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "content.tooltips", "navigation.tabs", "navigation.top", "toc.integrate"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
