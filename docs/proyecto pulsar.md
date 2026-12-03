@@ -115,16 +115,17 @@ Antes de generar los archivos de fabricación, se ejecutó el verificador de reg
 
 <img src="../recursos/imgs/pulsar_diseno_pcb.png" alt="Vista del ruteo 2D y modelo 3D de la PCB del reloj en Altium Designer" width="800">
 
+<img src="../recursos/imgs/pulsar_diseno_pcb1.png" alt="Vista del ruteo 2D y modelo 3D de la PCB del reloj en Altium Designer" width="800">
+
 *Figura 4. Trazado final de pistas, planos de tierra y vista 3D de la PCB en Altium Designer.*
 
-<img src="../recursos/imgs/pulsar_diseno_pcb1.png" alt="Vista del ruteo 2D y modelo 3D de la PCB del reloj en Altium Designer" width="800">
 ---
 
 ## 4. Fabricación y ensamblaje
 
 A partir del diseño validado se exportaron los archivos de fabricación (**Gerber** para capas de cobre, máscara antisoldante, serigrafía y contorno de placa, junto con los archivos de taladrado **NC Drill**), verificando que todos pertenecieran a la misma revisión antes de enviarlos a manufactura.
 
-<img src="../recursos/imgs/pulsar_pcb_sin_soldar.jpg" alt="Tarjeta de circuito impreso fabricada antes de soldar los componentes" width="600">
+<img src="../recursos/imgs/pulsar_pcb_sin_soldar.jpeg" alt="Tarjeta de circuito impreso fabricada antes de soldar los componentes" width="600">
 
 *Figura 5. PCB fabricada lista para la inspección visual y el proceso de soldadura.*
 
@@ -139,7 +140,7 @@ A partir del diseño validado se exportaron los archivos de fabricación (**Gerb
 
 > **Precaución:** Desconectar siempre el cable USB y la batería antes de insertar o retirar la PULSAR o la pantalla OLED.
 
-<img src="../recursos/imgs/pulsar_pcb_ensamblada.jpg" alt="Vista superior de la PCB ensamblada con sensor, botones y etapa del buzzer" width="800">
+<img src="../recursos/imgs/pulsar_pcb_ensamblada.jpeg" alt="Vista superior de la PCB ensamblada con sensor, botones y etapa del buzzer" width="800">
 
 *Figura 6. PCB completamente ensamblada con los componentes SMD, pulsadores, buzzer y headers soldados.*
 
@@ -189,7 +190,7 @@ Los parámetros configurados por el usuario (credenciales Wi-Fi, alarmas, brillo
 
 Al encenderse sin una red Wi-Fi almacenada, el reloj levanta un punto de acceso temporal llamado **`Pulsar-XXXX`** y muestra en la pantalla la contraseña y la dirección de configuración. Desde un teléfono móvil basta conectarse a dicha red y abrir **`http://192.168.4.1`** en el navegador para guardar una red Wi-Fi de **2.4 GHz**.
 
-<img src="../recursos/imgs/pulsar_portal_wifi.jpg" alt="Pantalla OLED mostrando el punto de acceso temporal Pulsar-XXXX y el portal cautivo de configuración Wi-Fi" width="600">
+<img src="../recursos/imgs/pulsar_portal_wifi.jpeg" alt="Pantalla OLED mostrando el punto de acceso temporal Pulsar-XXXX y el portal cautivo de configuración Wi-Fi" width="600">
 
 *Figura 8. Modo de configuración inicial mediante punto de acceso temporal y portal web local.*
 
@@ -215,7 +216,19 @@ El sistema dispone de **tres alarmas independientes** configurables por hora, mi
 - **Temperatura interior (`MCP9808`):** Mide la temperatura en las inmediaciones de la PCB ([Hoja de datos MCP9808](https://www.microchip.com/en-us/product/MCP9808)). Debido a la disipación térmica propia de la placa y la carcasa, el menú incorpora un **offset de calibración ajustable** para alinear la lectura con un termómetro ambiental de referencia.
 - **Clima exterior y astronomía:** El firmware consulta **Open-Meteo** ([Documentación Open-Meteo](https://open-meteo.com/en/docs)) para mostrar temperatura y humedad exterior, pronóstico, horas de salida y puesta del Sol y ubicación configurada. La fase lunar se calcula localmente a partir de la fecha vigente.
 
-<img src="../recursos/imgs/pulsar_vistas_oled.jpg" alt="Capturas de las distintas vistas de la pantalla OLED: reloj principal, datos meteorológicos, fase lunar y minijuegos" width="800">
+<img src="../recursos/imgs/pulsar_vistas_oled.jpeg" alt="Capturas de las distintas vistas de la pantalla OLED: reloj principal, datos meteorológicos, fase lunar y minijuegos" width="800">
+
+<img src="../recursos/imgs/pulsar_vistas_oled1.jpeg" alt="Capturas de las distintas vistas de la pantalla OLED: reloj principal, datos meteorológicos, fase lunar y minijuegos" width="800">
+
+<img src="../recursos/imgs/pulsar_vistas_oled2.jpeg" alt="Capturas de las distintas vistas de la pantalla OLED: reloj principal, datos meteorológicos, fase lunar y minijuegos" width="800">
+
+<img src="../recursos/imgs/pulsar_vistas_oled3.jpeg" alt="Capturas de las distintas vistas de la pantalla OLED: reloj principal, datos meteorológicos, fase lunar y minijuegos" width="800">
+
+<img src="../recursos/imgs/pulsar_vistas_oled4.jpeg" alt="Capturas de las distintas vistas de la pantalla OLED: reloj principal, datos meteorológicos, fase lunar y minijuegos" width="800">
+
+<img src="../recursos/imgs/pulsar_vistas_oled5.jpeg" alt="Capturas de las distintas vistas de la pantalla OLED: reloj principal, datos meteorológicos, fase lunar y minijuegos" width="800">
+
+<img src="../recursos/imgs/pulsar_vistas_oled6.jpeg" alt="Capturas de las distintas vistas de la pantalla OLED: reloj principal, datos meteorológicos, fase lunar y minijuegos" width="800">
 
 *Figura 9. Vistas principales de la interfaz gráfica en la pantalla OLED de 128 × 64 píxeles.*
 
@@ -262,7 +275,7 @@ El diseño partió de croquis paramétricos con operaciones de extrusión, vacia
 | **Altura de capa y relleno** | **[Completar: ej. 0.20 mm / 20 %]** |
 | **Sistema de cierre y fijación** | **[Completar: ej. tornillos M2/M3 o ajuste a presión]** |
 
-<img src="../recursos/imgs/pulsar_montaje_final.jpg" alt="Reloj PULSAR ensamblado dentro de la carcasa impresa en 3D" width="600">
+<img src="../recursos/imgs/pulsar_montaje_final.jpeg" alt="Reloj PULSAR ensamblado dentro de la carcasa impresa en 3D" width="600">
 
 *Figura 11. Ensamble final del reloj dentro de la carcasa fabricada mediante impresión 3D.*
 
@@ -311,7 +324,7 @@ La metodología de validación por bloques redujo el tiempo de diagnóstico al a
 
 ### Demostración final del funcionamiento
 
-<img src="../recursos/imgs/pulsar_funcionamiento_final.jpg" alt="Prototipo final del reloj PULSAR terminado y funcionando dentro de su carcasa" width="650">
+<img src="../recursos/imgs/pulsar_funcionamiento_final.jpeg" alt="Prototipo final del reloj PULSAR terminado y funcionando dentro de su carcasa" width="650">
 
 *Figura 12. Prototipo final del reloj PULSAR completamente ensamblado y operando.*
 
